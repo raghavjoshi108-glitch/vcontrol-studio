@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>V-Control Studio — Label Printer, Brand Assets &amp; Promo Studio</title>
+  <meta name="description" content="Official V-CONTROL all-in-one studio for Nakshatra Marketing, Kalaburagi. Print exact multi-size labels, export 3-slot brand assets, and build WhatsApp dealer promo cards." />
+  <meta name="theme-color" content="#0A0D12" />
+
+  <!-- Open Graph & WhatsApp Rich Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="V-Control Studio — Connect to Control" />
+  <meta property="og:description" content="Multi-size label printer (HP LaserJet 1020 Plus calibrated), 3-slot brand assets, and WhatsApp dealer promo studio for V-CONTROL." />
+  <meta property="og:image" content="https://studio.vcontrol.in/icons/og-cover.png" />
+  <meta property="og:url" content="https://studio.vcontrol.in/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="V-Control Studio — Connect to Control" />
+  <meta name="twitter:description" content="Multi-size label printer, brand assets, and dealer promo studio for Nakshatra Marketing." />
+  <meta name="twitter:image" content="https://studio.vcontrol.in/icons/og-cover.png" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+
+  <!-- Shared Foundation Fonts: Lora + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <style id="dynamic-print-page-style"></style>
+</head>
+<body>
+  <!-- App Header (Slot 2: Full Horizontal V-CONTROL, No Tagline) -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-header-wrap">
+        <svg class="brand-header-svg" viewBox="0 0 245 42" xmlns="http://www.w3.org/2000/svg" aria-label="V-CONTROL">
+          <polygon points="4,5 15,5 25,31 19,38" fill="#E59400"/>
+          <polygon points="19,38 28,38 42,5 31,5" fill="#F2A900"/>
+          <rect x="46" y="19" width="14" height="5" rx="2" fill="#00B87C"/>
+          <text x="66" y="32" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="1.2">CONTROL</text>
+        </svg>
+        <span class="studio-badge">Studio</span>
+      </div>
+      <div class="header-actions">
+        <div id="syncPill" class="sync-pill" title="Storage &amp; Cloud Sync Status">
+          <span class="sync-dot"></span>
+          <span id="syncPillText">Local Mode</span>
+        </div>
+        <button id="installBtn" class="icon-btn" style="display:none;" type="button">Install</button>
+        <button id="ownerLockBtn" class="icon-btn" type="button" aria-label="Owner Panel">
+          <span id="ownerLockIcon">&#128274;</span>
+          <span id="ownerLockLabel">Owner</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation Tabs -->
+  <nav class="nav-tabs" aria-label="Studio Sections">
+    <button class="nav-tab active" data-tab="labels" type="button">Label Studio</button>
+    <button class="nav-tab" data-tab="assets" type="button">Brand Assets</button>
+    <button class="nav-tab" data-tab="promo" type="button">Promo Maker</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- TAB 1: LABEL PRINT STUDIO -->
+    <section id="tab-labels" class="tab-panel active">
+      <div class="studio-grid">
+        <!-- Left Column: Controls -->
+        <div class="card">
+          <h1 class="card-title">Label Print Studio</h1>
+          <p class="card-sub">Select a SKU, template, and sheet size to generate exact 1:1 millimeter print sheets.</p>
+
+          <div class="info-banner">
+            <strong>HP LaserJet 1020 Plus Spec:</strong> Paper <strong>A4</strong> &middot; Scale <strong>100% Actual Size</strong> (NEVER Fit to Page) &middot; Type <strong>Labels</strong>.
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="skuSelect">
+              <span>1. Product SKU</span>
+              <span id="skuCountHint"></span>
+            </label>
+            <select id="skuSelect" class="field-select"></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="presetSelect">
+              <span>2. Sheet &amp; Label Size</span>
+              <span id="taglineRuleBadge" class="rule-badge">Tagline Active (&ge;70mm)</span>
+            </label>
+            <select id="presetSelect" class="field-select"></select>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label"><span>3. Label Template</span></div>
+            <div class="chip-row" id="templateChips">
+              <button class="chip active" data-template="box" type="button">Box Spec Label</button>
+              <button class="chip" data-template="warranty" type="button">QC / Warranty Seal</button>
+              <button class="chip" data-template="barcode" type="button">Barcode / Serial Tag</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <span>4. Print Quantity &amp; Codes</span>
+              <span id="sheetsSummaryText">1 sheet</span>
+            </div>
+            <div class="chip-row" style="margin-bottom:8px;">
+              <button class="chip qty-chip" data-qty="1" type="button">1</button>
+              <button class="chip qty-chip active" data-qty="6" type="button">6 (1 Sheet)</button>
+              <button class="chip qty-chip" data-qty="12" type="button">12 (2 Sheets)</button>
+              <button class="chip qty-chip" data-qty="18" type="button">18 (3 Sheets)</button>
+            </div>
+            <div class="field-row-2">
+              <input id="qtyInput" class="field-input" type="number" min="1" max="120" value="6" aria-label="Custom print quantity" />
+              <input id="batchDateInput" class="field-input" type="text" placeholder="MFG: Dec 2026" aria-label="Manufacturing date text" />
+            </div>
+            <div class="toggle-row">
+              <label class="toggle-item"><input id="toggleQR" type="checkbox" checked /> Show QR Code</label>
+              <label class="toggle-item"><input id="toggleBarcode" type="checkbox" checked /> Show Barcode</label>
+              <label class="toggle-item"><input id="toggleCutLines" type="checkbox" /> Light Cut Border</label>
+            </div>
+          </div>
+
+          <div class="serial-bar">
+            <div>
+              <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Next Auto-Serial Range</div>
+              <div id="serialRangePreview" class="serial-code">VC-DOL-26-0001 &rarr; 0006</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="printSheetBtn" class="btn btn-primary" type="button">Print / Save 100% PDF</button>
+            <button id="advanceSerialBtn" class="btn btn-emerald" type="button">Confirm &amp; Advance Serial</button>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Preview -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <div>
+              <h2 class="card-title" style="margin:0;">Live Label Preview</h2>
+              <p id="previewDimsSubtitle" class="card-sub" style="margin:2px 0 0;">99.1 &times; 93.1 mm &middot; 2 cols &times; 3 rows</p>
+            </div>
+            <span id="previewZoomNote" class="studio-badge">1:1 Ratio</span>
+          </div>
+
+          <div class="preview-stage">
+            <div class="preview-label-wrapper">
+              <div id="liveLabelPreview"></div>
+            </div>
+            <div class="sheet-mini-wrap">
+              <div id="sheetMiniInfo" class="sheet-mini-info"></div>
+              <button id="openOwnerFromLabel" class="btn btn-secondary btn-sm" type="button">+ Add SKU / Size (Owner)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BRAND ASSETS (3-SLOT SYSTEM) -->
+    <section id="tab-assets" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <h1 class="card-title">3-Slot Digital &amp; Print Brand Assets</h1>
+        <p class="card-sub">Export brand-locked V-CONTROL marks calibrated to Deep Obsidian (#0A0D12), Solar-Gold (#F2A900), and Emerald Green (#00B87C).</p>
+      </div>
+
+      <div class="assets-grid">
+        <!-- Slot 1 -->
+        <div class="card">
+          <span class="slot-tag">Slot 1 &middot; Square / Circle Icons</span>
+          <h2 class="card-title">Pure Solo Engineered V</h2>
+          <p class="card-sub">No floating hyphen. For App Icons, Favicon, and WhatsApp DP.</p>
+          <div id="slot1Preview" class="asset-preview-box"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm asset-dl" data-slot="slot1" data-size="512" data-format="png" type="button">512px Icon</button>
+            <button class="btn btn-secondary btn-sm asset-dl" data-slot="slot1" data-size="192" data-format="png" type="button">192px</button>
+            <button class="btn btn-secondary btn-sm asset-dl" data-slot="slot1" data-size="32" data-format="png" type="button">32px</button>
+            <button class="btn btn-emerald btn-sm asset-dl" data-slot="slot1" data-size="1080" data-format="png" type="button">WhatsApp DP</button>
+            <button class="btn btn-secondary btn-sm asset-dl" data-slot="slot1" data-format="svg" type="button">SVG</button>
+          </div>
+        </div>
+
+        <!-- Slot 2 -->
+        <div class="card">
+          <span class="slot-tag">Slot 2 &middot; App Navbar &amp; Header</span>
+          <h2 class="card-title">Horizontal V-CONTROL</h2>
+          <p class="card-sub">No tagline. Transparent lockup for websites, PWAs, and dashboards.</p>
+          <div id="slot2Preview" class="asset-preview-box"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm asset-dl" data-slot="slot2-dark" data-format="png" type="button">Dark PNG</button>
+            <button class="btn btn-secondary btn-sm asset-dl" data-slot="slot2-light" data-format="png" type="button">Light PNG</button>
+            <button class="btn btn-emerald btn-sm asset-dl" data-slot="slot2-dark" data-format="svg" type="button">Transparent SVG</button>
+          </div>
+        </div>
+
+        <!-- Slot 3 -->
+        <div class="card">
+          <span class="slot-tag">Slot 3 &middot; Packaging, Invoices &amp; Boards</span>
+          <h2 class="card-title">Full Lockup + Tagline</h2>
+          <p class="card-sub">Includes CONNECT TO CONTROL (auto-drop below 70 mm print width).</p>
+          <div id="slot3Preview" class="asset-preview-box"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm asset-dl" data-slot="slot3-dark" data-format="png" type="button">Splash / Box PNG</button>
+            <button class="btn btn-secondary btn-sm asset-dl" data-slot="slot3-invoice" data-format="png" type="button">Invoice Header</button>
+            <button class="btn btn-emerald btn-sm asset-dl" data-slot="slot3-board" data-format="png" type="button">Dealer Board 16:9</button>
+            <button class="btn btn-secondary btn-sm asset-dl" data-slot="slot3-dark" data-format="svg" type="button">SVG</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROMO & DEALER CARD MAKER -->
+    <section id="tab-promo" class="tab-panel">
+      <div class="studio-grid">
+        <div class="card">
+          <h1 class="card-title">Promo &amp; Dealer Card Maker</h1>
+          <p class="card-sub">Create instant WhatsApp Status or dealer offer graphics locked to V-CONTROL branding.</p>
+
+          <div class="field-group">
+            <div class="field-label"><span>Card Format</span></div>
+            <div class="chip-row" id="promoFormatChips">
+              <button class="chip active" data-format="status" type="button">WhatsApp Status (9:16)</button>
+              <button class="chip" data-format="square" type="button">Dealer Offer (1:1)</button>
+              <button class="chip" data-format="portrait" type="button">Product Card (4:5)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="promoSkuPull">Pull Details from SKU</label>
+            <select id="promoSkuPull" class="field-select"></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="promoBadgeInput">Top Offer Badge</label>
+            <input id="promoBadgeInput" class="field-input" type="text" value="READY STOCK  •  DEALER SPECIAL" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="promoHeadlineInput">Main Headline</label>
+            <input id="promoHeadlineInput" class="field-input" type="text" value="3-Phase DOL Motor Starter" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="promoSpecsInput">Key Features / Price</label>
+            <textarea id="promoSpecsInput" class="field-textarea" rows="3">415V AC · Heavy-Duty Contactor · Dry-Run Protection · 12 Months Warranty</textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="promoFooterInput">Dealer / Branch Footer (Optional)</label>
+            <input id="promoFooterInput" class="field-input" type="text" value="Nakshatra Marketing, Kalaburagi" />
+          </div>
+
+          <div class="btn-row">
+            <button id="downloadPromoBtn" class="btn btn-primary" type="button">Download PNG</button>
+            <button id="sharePromoBtn" class="btn btn-emerald" type="button">1-Tap WhatsApp Share</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Live Card Preview</h2>
+          <p class="card-sub">High-resolution PNG ready for WhatsApp Status and dealer groups.</p>
+          <div class="promo-canvas-wrap">
+            <canvas id="promoCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Visible Version Stamp -->
+  <footer class="app-footer">
+    <div>V-CONTROL Studio &middot; Nakshatra Marketing, Kalaburagi &middot; CONNECT TO CONTROL</div>
+    <div class="version-stamp">v1.0</div>
+  </footer>
+
+  <!-- Print-Only Exact Millimeter Sheet Container -->
+  <div id="print-sheet-container" aria-hidden="true"></div>
+
+  <!-- OWNER PANEL MODAL (PIN-LOCKED) -->
+  <div id="ownerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="ownerModalTitle" class="card-title" style="margin:0;">Owner Panel</h2>
+          <p class="card-sub" style="margin:2px 0 0;">Manage SKUs, custom mm label sizes, cloud sync &amp; PIN security.</p>
+        </div>
+        <button id="closeOwnerModal" class="btn btn-secondary btn-sm" type="button">Close</button>
+      </div>
+
+      <!-- PIN Gate View -->
+      <div id="ownerPinGate">
+        <div class="info-banner">
+          Staff can print labels and export assets without a PIN. Enter the <strong>Owner PIN</strong> to edit SKUs, label sizes, or cloud settings. (Default PIN: <strong>2026</strong>)
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="pinInput">Owner PIN</label>
+          <input id="pinInput" class="field-input" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN" />
+        </div>
+        <div id="pinErrorMsg" style="color:#FCA5A5;font-size:13px;margin-bottom:10px;display:none;">Incorrect PIN. Please try again.</div>
+        <button id="unlockOwnerBtn" class="btn btn-primary" type="button">Unlock Owner Panel</button>
+      </div>
+
+      <!-- Unlocked Owner Controls -->
+      <div id="ownerUnlockedView" style="display:none;">
+        <div class="owner-subtabs">
+          <button class="chip owner-tab active" data-otab="skus" type="button">SKU Catalog</button>
+          <button class="chip owner-tab" data-otab="presets" type="button">Label Sizes (mm)</button>
+          <button class="chip owner-tab" data-otab="cloud" type="button">Cloud Sync</button>
+          <button class="chip owner-tab" data-otab="security" type="button">PIN &amp; Backup</button>
+        </div>
+
+        <!-- Owner Subtab: SKUs -->
+        <div id="otab-skus" class="owner-subpanel">
+          <div id="skuListContainer"></div>
+          <hr style="border:none;border-top:1px solid var(--border-subtle);margin:16px 0;" />
+          <h3 class="card-title" style="font-size:16px;" id="skuFormTitle">Add / Edit SKU</h3>
+          <input type="hidden" id="editSkuId" />
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="fSkuCode">SKU Code</label>
+              <input id="fSkuCode" class="field-input" placeholder="VC-DOL-3P" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fSkuCategory">Category Badge</label>
+              <input id="fSkuCategory" class="field-input" placeholder="MOTOR STARTER" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="fSkuName">Model / Product Name</label>
+            <input id="fSkuName" class="field-input" placeholder="3-Phase DOL Motor Starter (10 HP)" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="fSkuSpecs">Specs (Voltage / HP / Phase)</label>
+            <input id="fSkuSpecs" class="field-input" placeholder="415V AC | 3-Phase | 50Hz | Up to 10 HP" />
+          </div>
+          <div class="field-row-3">
+            <div class="field-group">
+              <label class="field-label" for="fSkuMrp">MRP (&#8377;)</label>
+              <input id="fSkuMrp" class="field-input" placeholder="3,450" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fSkuWarranty">Warranty</label>
+              <input id="fSkuWarranty" class="field-input" placeholder="12 Months" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fSkuPrefix">Serial Prefix</label>
+              <input id="fSkuPrefix" class="field-input" placeholder="VC-DOL-26-" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="fSkuNextSerial">Next Serial Number (Integer)</label>
+            <input id="fSkuNextSerial" class="field-input" type="number" min="1" value="1" />
+          </div>
+          <div class="btn-row">
+            <button id="saveSkuBtn" class="btn btn-primary" type="button">Save SKU</button>
+            <button id="resetSkuFormBtn" class="btn btn-secondary" type="button">Clear Form</button>
+          </div>
+        </div>
+
+        <!-- Owner Subtab: Label Size Presets -->
+        <div id="otab-presets" class="owner-subpanel" style="display:none;">
+          <div id="presetListContainer"></div>
+          <hr style="border:none;border-top:1px solid var(--border-subtle);margin:16px 0;" />
+          <h3 class="card-title" style="font-size:16px;">Add Custom Label Size (mm)</h3>
+          <div class="field-group">
+            <label class="field-label" for="fPresetName">Preset Name</label>
+            <input id="fPresetName" class="field-input" placeholder="e.g., A4 16-Label Box Sticker" />
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="fPageW">Page Width (mm)</label>
+              <input id="fPageW" class="field-input" type="number" step="0.1" value="210" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fPageH">Page Height (mm)</label>
+              <input id="fPageH" class="field-input" type="number" step="0.1" value="297" />
+            </div>
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="fLabelW">Label Width (mm)</label>
+              <input id="fLabelW" class="field-input" type="number" step="0.1" value="99.1" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fLabelH">Label Height (mm)</label>
+              <input id="fLabelH" class="field-input" type="number" step="0.1" value="68.0" />
+            </div>
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="fCols">Columns</label>
+              <input id="fCols" class="field-input" type="number" min="1" max="10" value="2" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fRows">Rows</label>
+              <input id="fRows" class="field-input" type="number" min="1" max="20" value="4" />
+            </div>
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="fMarginTop">Top Margin (mm)</label>
+              <input id="fMarginTop" class="field-input" type="number" step="0.1" value="12.5" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fMarginLeft">Left Margin (mm)</label>
+              <input id="fMarginLeft" class="field-input" type="number" step="0.1" value="5.9" />
+            </div>
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="fColGap">Column Gap (mm)</label>
+              <input id="fColGap" class="field-input" type="number" step="0.1" value="0" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fRowGap">Row Gap (mm)</label>
+              <input id="fRowGap" class="field-input" type="number" step="0.1" value="0" />
+            </div>
+          </div>
+          <button id="savePresetBtn" class="btn btn-primary" type="button">+ Save Label Size Preset</button>
+        </div>
+
+        <!-- Owner Subtab: Cloud Sync -->
+        <div id="otab-cloud" class="owner-subpanel" style="display:none;">
+          <div class="info-banner">
+            Connect your free <strong>Supabase</strong> project to sync SKUs, label sizes, and auto-serial numbers across your phone, office PC, and staff devices. Run <strong>supabase-setup.sql</strong> once in Supabase SQL Editor first.
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sbUrlInput">Supabase Project URL</label>
+            <input id="sbUrlInput" class="field-input" placeholder="https://your-project.supabase.co" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sbKeyInput">Supabase Anon Public Key</label>
+            <input id="sbKeyInput" class="field-input" type="password" placeholder="eyJhbGciOi..." />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sbWorkspaceInput">Workspace ID (Keep same on all devices)</label>
+            <input id="sbWorkspaceInput" class="field-input" value="vcontrol-kalaburagi-main" />
+          </div>
+          <div class="btn-row">
+            <button id="saveCloudBtn" class="btn btn-primary" type="button">Save &amp; Sync Now</button>
+            <button id="pullCloudBtn" class="btn btn-emerald" type="button">Pull Latest from Cloud</button>
+          </div>
+          <p id="cloudStatusMsg" class="card-sub" style="margin-top:10px;"></p>
+        </div>
+
+        <!-- Owner Subtab: Security & Backup -->
+        <div id="otab-security" class="owner-subpanel" style="display:none;">
+          <div class="field-group">
+            <label class="field-label" for="newPinInput">Change Owner PIN (4–8 digits)</label>
+            <div class="field-row-2">
+              <input id="newPinInput" class="field-input" type="password" inputmode="numeric" maxlength="8" placeholder="New PIN" />
+              <button id="updatePinBtn" class="btn btn-primary" type="button">Update PIN</button>
+            </div>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border-subtle);margin:16px 0;" />
+          <div class="field-label"><span>Offline JSON Backup &amp; Restore</span></div>
+          <div class="btn-row">
+            <button id="exportJsonBtn" class="btn btn-secondary" type="button">Export JSON Backup</button>
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              Import JSON Backup
+              <input id="importJsonInput" type="file" accept="application/json" style="display:none;" />
+            </label>
+            <button id="lockOwnerNowBtn" class="btn btn-danger" type="button">Lock Owner Panel</button>
+          </div>
+          <p class="card-sub" style="margin-top:16px;">App Version: <strong style="color:var(--gold-solar);">v1.0</strong> &middot; Offline-First PWA</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./qr-barcode.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

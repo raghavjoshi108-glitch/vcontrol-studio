@@ -1,0 +1,24 @@
+{
+  "name": "V-Control Studio",
+  "short_name": "V-Studio",
+  "description": "Multi-Size Label Printer, 3-Slot Brand Assets & Dealer Promo Studio for V-CONTROL (Nakshatra Marketing, Kalaburagi).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0A0D12",
+  "theme_color": "#0A0D12",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
