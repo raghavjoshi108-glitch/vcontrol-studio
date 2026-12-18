@@ -1,9 +1,10 @@
-const CACHE_NAME = 'vcontrol-studio-v1.0';
+const CACHE_NAME = 'vcontrol-studio-v1.1';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './qr-barcode.js',
+  './mockup-3d.js',
   './app.js',
   './manifest.json',
   './icons/icon-192.png',
