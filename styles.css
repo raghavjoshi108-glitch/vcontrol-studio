@@ -1,4 +1,4 @@
-/* V-Control Studio v1.0 — Official V-CONTROL Industrial Dark Theme */
+/* V-Control Studio v1.1 — Official V-CONTROL Industrial Dark Theme */
 :root {
   --bg-obsidian: #0A0D12;
   --bg-surface: #121720;
@@ -153,7 +153,7 @@ html, body {
   margin: 14px auto 0;
   padding: 0 16px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
 
@@ -274,7 +274,7 @@ html, body {
 
 .field-row-3 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
 
@@ -675,7 +675,7 @@ html, body {
 
 @media (min-width: 780px) {
   .assets-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -892,3 +892,343 @@ html, body {
     box-sizing: border-box;
   }
 }
+
+
+@media (min-width: 600px) {
+  .nav-tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* --- 3D Retail Box & Metal Enclosure Mockup Stage (v1.1) --- */
+.vc3d-stage {
+  position: relative;
+  width: 100%;
+  min-height: 410px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: radial-gradient(circle at 50% 42%, #1E283A 0%, #0A0E15 72%, #06080C 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1100px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 24px 12px 36px;
+}
+
+.vc3d-stage.dragging { cursor: grabbing; }
+
+.vc3d-hint {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(10, 13, 18, 0.72);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.vc3d-shadow {
+  position: absolute;
+  bottom: 26px;
+  width: 220px;
+  height: 36px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 72%);
+  pointer-events: none;
+}
+
+.vc3d-cube {
+  width: 230px;
+  height: 285px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.06s linear;
+}
+
+.vc3d-stage.dragging .vc3d-cube { transition: none; }
+
+.vc3d-face {
+  position: absolute;
+  border: 1px solid #2B394F;
+  backface-visibility: visible;
+  overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.face-front  { width: 230px; height: 285px; transform: translateZ(55px); }
+.face-back   { width: 230px; height: 285px; transform: rotateY(180deg) translateZ(55px); }
+.face-right  { width: 110px; height: 285px; left: 60px; transform: rotateY(90deg) translateZ(115px); }
+.face-left   { width: 110px; height: 285px; left: 60px; transform: rotateY(-90deg) translateZ(115px); }
+.face-top    { width: 230px; height: 110px; top: 87.5px; transform: rotateX(90deg) translateZ(142.5px); }
+.face-bottom { width: 230px; height: 110px; top: 87.5px; transform: rotateX(-90deg) translateZ(142.5px); }
+
+.box-front-wrap, .encl-bezel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.box-stripe-top {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, #E59400, #F2A900, #00B87C);
+}
+
+.box-brand-band { padding: 8px 12px 2px; }
+
+.encl-wordmark {
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  line-height: 1;
+}
+
+.v-dash-lg {
+  display: inline-block;
+  width: 9px;
+  height: 3.5px;
+  background: #00B87C;
+  border-radius: 2px;
+}
+
+.encl-tagline {
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  margin-top: 2px;
+}
+
+.box-sticker-slot {
+  padding: 6px 12px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.box-footer-band {
+  padding: 5px 12px 7px;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.encl-bezel {
+  padding: 10px 11px;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -2px 8px rgba(0,0,0,0.5);
+}
+
+.encl-screw {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #CBD5E1, #475569);
+  border: 1px solid #1E293B;
+}
+.encl-screw.tl { top: 5px; left: 5px; }
+.encl-screw.tr { top: 5px; right: 5px; }
+.encl-screw.bl { bottom: 5px; left: 5px; }
+.encl-screw.br { bottom: 5px; right: 5px; }
+
+.encl-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 4px;
+}
+
+.encl-leds { display: flex; gap: 5px; }
+
+.led-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 5.5px;
+  font-weight: 800;
+  color: #CBD5E1;
+  gap: 2px;
+}
+
+.led-dot { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.led-dot.on { background: #00B87C; box-shadow: 0 0 6px #00B87C; }
+.led-dot.run { background: #F2A900; box-shadow: 0 0 6px #F2A900; }
+.led-dot.fault { background: #7F1D1D; border: 1px solid #EF4444; }
+
+.encl-nameplate-slot { flex: 1; display: flex; align-items: center; padding: 4px 2px; }
+
+.encl-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.encl-push-btn {
+  width: 44px;
+  height: 22px;
+  border-radius: 4px;
+  font-size: 7.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.encl-push-btn.start { background: linear-gradient(180deg, #00C987, #008F60); }
+.encl-push-btn.stop  { background: linear-gradient(180deg, #EF4444, #B91C1C); }
+
+.encl-key-latch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #94A3B8, #334155);
+  border: 2px solid #0F172A;
+}
+
+.m3d-sticker {
+  width: 100%;
+  background: #FFFFFF;
+  color: #0A0D12;
+  border: 1px solid #0A0D12;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+.m3d-sticker-head {
+  background: #0A0D12;
+  color: #FFFFFF;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.m3d-sticker-brand { font-weight: 800; font-size: 9px; display: flex; align-items: center; gap: 2px; }
+.m3d-sticker-brand .v-gold { color: #F2A900; }
+.m3d-sticker-brand .v-dash { width: 5px; height: 2px; background: #00B87C; display: inline-block; }
+
+.m3d-sticker-cat {
+  background: #F2A900;
+  color: #0A0D12;
+  font-size: 5.5px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.m3d-sticker-body { padding: 5px 6px; }
+.m3d-sticker-name { font-size: 9.5px; font-weight: 800; line-height: 1.15; color: #0A0D12; }
+
+.m3d-sticker-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.5px;
+  font-weight: 700;
+  color: #334155;
+  border-bottom: 1px solid #CBD5E1;
+  padding: 2px 0 3px;
+  margin-bottom: 3px;
+}
+
+.m3d-sticker-specs { font-size: 6.5px; line-height: 1.25; color: #0F172A; margin-bottom: 4px; }
+.m3d-sticker-void { font-size: 7px; font-weight: 800; color: #007A52; padding: 4px 0; }
+.m3d-sticker-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; }
+.m3d-sticker-mrp { font-size: 9px; font-weight: 800; color: #0A0D12; }
+.m3d-sticker-war { font-size: 6.5px; font-weight: 700; color: #007A52; }
+.m3d-sticker-sn  { font-family: ui-monospace, Consolas, monospace; font-size: 6.5px; font-weight: 700; }
+.m3d-sticker-qr { width: 34px; height: 34px; flex-shrink: 0; border: 1px solid #CBD5E1; }
+.m3d-sticker-qr svg { width: 100%; height: 100%; display: block; }
+.m3d-sticker-bar { width: 100%; height: 14px; margin-top: 3px; }
+.m3d-sticker-bar svg { width: 100%; height: 100%; display: block; }
+
+.m3d-sticker-foot {
+  background: #F1F5F9;
+  border-top: 1px solid #CBD5E1;
+  padding: 2px 6px;
+  font-size: 5.5px;
+  font-weight: 600;
+  color: #475569;
+  text-align: center;
+}
+
+.box-side-wrap, .box-back-wrap, .side-encl-detail {
+  width: 100%;
+  height: 100%;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.box-side-accent { width: 28px; height: 4px; background: #00B87C; border-radius: 2px; }
+.box-side-title { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
+.box-side-sub   { font-size: 7px; font-weight: 800; letter-spacing: 0.1em; }
+.box-side-specs { font-size: 7.5px; line-height: 1.35; opacity: 0.85; }
+.box-side-icons { display: flex; flex-direction: column; gap: 3px; font-size: 7px; font-weight: 700; margin-top: 8px; }
+
+.box-top-wrap, .top-encl-detail {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.box-flap-crease { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.35); }
+.box-top-logo { font-size: 16px; font-weight: 800; letter-spacing: 0.08em; z-index: 1; }
+
+.side-vent {
+  width: 56px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: #070A0F;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.side-knockout {
+  width: 26px;
+  height: 26px;
+  margin: 6px auto 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(255,255,255,0.22);
+  background: rgba(0,0,0,0.25);
+}
+
+.encl-hinge {
+  width: 18px;
+  height: 44px;
+  margin: 12px auto;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #64748B, #1E293B);
+  border: 1px solid #0F172A;
+}
+
+.side-label-vert { font-size: 7px; font-weight: 800; letter-spacing: 0.12em; text-align: center; margin-top: 10px; }
