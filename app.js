@@ -1,8 +1,8 @@
-/* V-Control Studio v1.0 — Core Studio Engine */
+/* V-Control Studio v1.1 — Core Studio Engine */
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.0';
+  const APP_VERSION = 'v1.1';
   const STORAGE_KEY = 'vcontrol_studio_state_v1';
   const CLOUD_CFG_KEY = 'vcontrol_studio_cloud_v1';
 
@@ -123,6 +123,7 @@
   let cloudCfg = loadCloudCfg();
   let currentTemplate = 'box';
   let currentPromoFormat = 'status';
+  let current3dTemplate = 'box';
   let ownerUnlocked = false;
   let deferredInstallPrompt = null;
 
@@ -296,6 +297,7 @@
     const curSku = $('skuSelect').value;
     const curPreset = $('presetSelect').value;
     const curPromoSku = $('promoSkuPull').value;
+    const cur3dSku = $('m3dSkuSelect') ? $('m3dSkuSelect').value : '';
 
     $('skuSelect').innerHTML = state.skus
       .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.code)} — ${escapeHtml(s.name)}</option>`)
@@ -306,6 +308,13 @@
       .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.code)} — ${escapeHtml(s.name)}</option>`)
       .join('');
     if (state.skus.some((s) => s.id === curPromoSku)) $('promoSkuPull').value = curPromoSku;
+
+    if ($('m3dSkuSelect')) {
+      $('m3dSkuSelect').innerHTML = state.skus
+        .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.code)} — ${escapeHtml(s.name)}</option>`)
+        .join('');
+      if (state.skus.some((s) => s.id === cur3dSku)) $('m3dSkuSelect').value = cur3dSku;
+    }
 
     $('presetSelect').innerHTML = state.presets
       .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`)
@@ -502,6 +511,7 @@
     saveState(true);
     renderLabelPreview();
     renderOwnerLists();
+    refresh3DMockup();
     showToast(`Serial advanced by ${qty}. Next: ${formatSerial(sku, 0)}`);
   }
 
@@ -872,6 +882,7 @@
     $('skuSelect').value = obj.id;
     renderLabelPreview();
     renderOwnerLists();
+    refresh3DMockup();
     resetSkuForm();
     showToast(`Saved SKU ${obj.code}`);
   }
@@ -907,6 +918,16 @@
     showToast(`Added label preset: ${preset.name}`);
   }
 
+  function refresh3DMockup() {
+    if (!window.VControl3D || !$('m3dSkuSelect')) return;
+    const id = $('m3dSkuSelect').value;
+    const sku = state.skus.find((s) => s.id === id) || state.skus[0];
+    if (!sku) return;
+    const sn = formatSerial(sku, 0);
+    const batchDate = ($('batchDateInput') && $('batchDateInput').value.trim()) || 'MFG: Dec 2026';
+    window.VControl3D.render3DScene(sku, sn, current3dTemplate, batchDate);
+  }
+
   // --- Event Binding & Init ---
   function bindEvents() {
     // Main tabs
@@ -917,11 +938,29 @@
         btn.classList.add('active');
         $(`tab-${btn.dataset.tab}`).classList.add('active');
         if (btn.dataset.tab === 'promo') renderPromoCanvas();
+        if (btn.dataset.tab === 'mockup3d') refresh3DMockup();
       });
     });
 
     // Label controls
-    $('skuSelect').addEventListener('change', renderLabelPreview);
+    $('skuSelect').addEventListener('change', () => {
+      renderLabelPreview();
+      if ($('m3dSkuSelect')) {
+        $('m3dSkuSelect').value = $('skuSelect').value;
+        refresh3DMockup();
+      }
+    });
+    if ($('m3dSkuSelect')) {
+      $('m3dSkuSelect').addEventListener('change', refresh3DMockup);
+    }
+    document.querySelectorAll('#m3dTemplateChips .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#m3dTemplateChips .chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        current3dTemplate = chip.dataset.template;
+        refresh3DMockup();
+      });
+    });
     $('presetSelect').addEventListener('change', renderLabelPreview);
     $('qtyInput').addEventListener('input', () => {
       document.querySelectorAll('.qty-chip').forEach((c) => c.classList.toggle('active', c.dataset.qty === $('qtyInput').value));
@@ -1175,6 +1214,8 @@
     renderLabelPreview();
     renderBrandAssetPreviews();
     renderPromoCanvas();
+    refresh3DMockup();
+    if (window.VControl3D) window.VControl3D.bind3DControls(showToast);
     bindEvents();
     updateOwnerLockBadge();
 
