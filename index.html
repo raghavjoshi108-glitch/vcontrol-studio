@@ -61,6 +61,7 @@
   <nav class="nav-tabs" aria-label="Studio Sections">
     <button class="nav-tab active" data-tab="labels" type="button">Label Studio</button>
     <button class="nav-tab" data-tab="assets" type="button">Brand Assets</button>
+    <button class="nav-tab" data-tab="mockup3d" type="button">3D Mockup</button>
     <button class="nav-tab" data-tab="promo" type="button">Promo Maker</button>
   </nav>
 
@@ -213,7 +214,90 @@
       </div>
     </section>
 
-    <!-- TAB 3: PROMO & DEALER CARD MAKER -->
+    <!-- TAB 3: INTERACTIVE 3D BOX & METAL ENCLOSURE MOCKUP (v1.1) -->
+    <section id="tab-mockup3d" class="tab-panel">
+      <div class="studio-grid">
+        <div class="card">
+          <h1 class="card-title">3D Box &amp; Enclosure Mockup</h1>
+          <p class="card-sub">Preview your live SKU labels wrapped onto a rotatable 3D retail carton or industrial metal starter box.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="m3dSkuSelect">1. Live Product SKU</label>
+            <select id="m3dSkuSelect" class="field-select"></select>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label"><span>2. Hardware Model</span></div>
+            <div class="chip-row" id="m3dModelChips">
+              <button class="chip active" data-model="box" type="button">Retail Carton Box</button>
+              <button class="chip" data-model="enclosure" type="button">Metal Control Enclosure</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label"><span>3. Surface Finish</span></div>
+            <div class="chip-row" id="m3dFinishChips">
+              <button class="chip active" data-finish="obsidian" type="button">Deep Obsidian</button>
+              <button class="chip" data-finish="amber" type="button">Amber Retail Pack</button>
+              <button class="chip" data-finish="steel" type="button">Industrial Steel</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label"><span>4. Label Style on Front</span></div>
+            <div class="chip-row" id="m3dTemplateChips">
+              <button class="chip active" data-template="box" type="button">Box Spec</button>
+              <button class="chip" data-template="warranty" type="button">QC Seal</button>
+              <button class="chip" data-template="barcode" type="button">Barcode Tag</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label"><span>5. Camera Angle</span></div>
+            <div class="chip-row" id="m3dAngleChips">
+              <button class="chip" data-angle="hero" type="button">3/4 Hero</button>
+              <button class="chip" data-angle="front" type="button">Front</button>
+              <button class="chip" data-angle="side" type="button">Side</button>
+              <button class="chip" data-angle="back" type="button">Back</button>
+              <button class="chip" data-angle="top" type="button">Top</button>
+            </div>
+            <div class="toggle-row">
+              <label class="toggle-item"><input id="m3dAutoSpin" type="checkbox" /> Auto-Rotate 360&deg;</label>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="download3dBtn" class="btn btn-primary" type="button">Download 3D PNG</button>
+            <button id="share3dBtn" class="btn btn-emerald" type="button">1-Tap WhatsApp Share</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <div>
+              <h2 class="card-title" style="margin:0;">Interactive 3D Stage</h2>
+              <p class="card-sub" style="margin:2px 0 0;">Drag with your finger or mouse to spin in 360&deg;.</p>
+            </div>
+            <span class="studio-badge">Live SKU</span>
+          </div>
+
+          <div id="vc3dStage" class="vc3d-stage">
+            <div class="vc3d-hint">Drag to rotate 360&deg;</div>
+            <div id="vc3dCube" class="vc3d-cube mode-box">
+              <div class="vc3d-face face-front"></div>
+              <div class="vc3d-face face-back"></div>
+              <div class="vc3d-face face-right"></div>
+              <div class="vc3d-face face-left"></div>
+              <div class="vc3d-face face-top"></div>
+              <div class="vc3d-face face-bottom"></div>
+            </div>
+            <div class="vc3d-shadow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PROMO & DEALER CARD MAKER -->
     <section id="tab-promo" class="tab-panel">
       <div class="studio-grid">
         <div class="card">
@@ -274,7 +358,7 @@
   <!-- Footer with Visible Version Stamp -->
   <footer class="app-footer">
     <div>V-CONTROL Studio &middot; Nakshatra Marketing, Kalaburagi &middot; CONNECT TO CONTROL</div>
-    <div class="version-stamp">v1.0</div>
+    <div class="version-stamp">v1.1</div>
   </footer>
 
   <!-- Print-Only Exact Millimeter Sheet Container -->
@@ -466,7 +550,7 @@
             </label>
             <button id="lockOwnerNowBtn" class="btn btn-danger" type="button">Lock Owner Panel</button>
           </div>
-          <p class="card-sub" style="margin-top:16px;">App Version: <strong style="color:var(--gold-solar);">v1.0</strong> &middot; Offline-First PWA</p>
+          <p class="card-sub" style="margin-top:16px;">App Version: <strong style="color:var(--gold-solar);">v1.1</strong> &middot; Offline-First PWA</p>
         </div>
       </div>
     </div>
@@ -476,6 +560,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./qr-barcode.js"></script>
+  <script src="./mockup-3d.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
